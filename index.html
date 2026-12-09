@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Вадим Алиферов, студент ГУАП. Обучение, интерес к искусственному интеллекту и первые проекты.">
+<title>Вадим Алиферов — сайт-визитка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0f18;--panel:#111827;--line:#253044;--ink:#f3f6ff;--muted:#a9b5cb;--ice:#a6d7ff;--mono:"IBM Plex Mono",Consolas,monospace;--body:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.65 var(--body)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #a6d7ff;outline-offset:5px}
+.wrap{width:min(1120px,calc(100% - 72px));margin-inline:auto}
+.skip{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--bg);padding:.5rem 1rem;translate:0 -150%;z-index:10}
+.skip:focus{translate:0}
+header{background:#0b101ad9;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3;backdrop-filter:blur(16px)}
+.bar{min-height:67px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.mark{font:600 .94rem var(--mono);letter-spacing:-.04em;white-space:nowrap}
+.mark span{color:var(--ice)}
+nav{display:flex;gap:clamp(16px,4vw,36px);color:var(--muted);font-size:.875rem}
+nav a:hover,.text-link:hover{color:white}
+main section[id]{scroll-margin-top:94px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 87% 45%,#294cab 0%,#182446 35%,#0b0f18 69%)}
+.hero canvas,.hero-shade{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero-shade{background:linear-gradient(90deg,#0b0f18 5%,#0b0f18e6 34%,#0b0f1860 72%,#0b0f1840),linear-gradient(0deg,#0b0f18 0%,transparent 36%)}
+.hero-inner{padding-block:clamp(82px,13vw,164px) clamp(86px,11vw,132px);min-height:570px}
+.tag{color:var(--ice);font:500 .79rem/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font:400 clamp(1.65rem,5.55vw,4.7rem)/1.22 "Press Start 2P",var(--mono);letter-spacing:-.055em;margin:.27em 0 .31em}
+h1 span{display:block;color:#a8cdff}
+.lead{max-width:510px;color:#d4def2;font-size:clamp(1.05rem,2vw,1.3rem)}
+.hero-actions{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;gap:13px;border:1px solid #c4deff;border-radius:8px;background:#d8eaff;color:#111a2b;padding:10px 17px;font-weight:800;font-size:.875rem}
+.button:hover{background:#fff}
+.sections{padding-block:78px 92px}
+.section-title{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.section-title::after{content:"";height:1px;background:var(--line);flex:1}
+h2{font:600 clamp(1.65rem,3.8vw,2.4rem)/1.15 var(--mono);letter-spacing:-.065em}
+h3{font-size:clamp(1.22rem,2.5vw,1.55rem);line-height:1.28;letter-spacing:-.035em;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,4vw,38px);grid-column:span 6}
+.card p,.project p{color:var(--muted)}
+.card p+p{margin-top:12px}
+.card .tag{display:block;margin-bottom:14px;color:var(--ice)}
+.study{grid-column:span 7;background:linear-gradient(135deg,#18253c,#111827 80%)}
+.profile{grid-column:span 5}
+dl{margin:0}
+dt{color:var(--muted);font-size:.79rem}
+dd{margin:0;font-size:.96rem;font-weight:750}
+dl div+div{margin-top:9px}
+.band{margin-top:66px}
+.skills{grid-column:span 4}
+.future{grid-column:span 8;background:linear-gradient(145deg,#17263e,#111827 80%)}
+.project{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;padding:20px 24px;border:1px solid var(--line);border-radius:12px}
+.project strong{display:block;font-size:.95rem;margin-bottom:4px}
+.project p{font-size:.9rem}
+.text-link{color:var(--ice);font-weight:750;font-size:.875rem;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);font-size:.86rem}
+.footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:740px){.wrap{width:calc(100% - 36px)}.card{grid-column:span 12}.hero-inner{min-height:0}.hero-shade{background:linear-gradient(90deg,#0b0f18f0,#0b0f1865),linear-gradient(0deg,#0b0f18,transparent 58%)}.sections{padding-block:52px 60px}.band{margin-top:45px}}
+@media(max-width:420px){.bar{gap:12px;min-height:58px}nav{gap:10px;font-size:.8rem}.project{grid-template-columns:1fr}.profile .tag{line-height:1.4}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header><div class="wrap bar">
+<a class="mark" href="#top" aria-label="Вадим Алиферов, к началу страницы">В<span>/</span>А</a>
+<nav aria-label="Разделы сайта"><a href="#about">Обо мне</a><a href="#practice">Практика</a><a href="#plans">Планы</a></nav>
+</div></header>
+<main id="content">
+<section class="hero" aria-labelledby="name">
+<canvas id="aurora" aria-hidden="true"></canvas><div class="hero-shade" aria-hidden="true"></div>
+<div class="wrap hero-inner">
+<p class="tag">ГУАП · 1 курс · 4614</p>
+<h1 id="name">Вадим <span>Алиферов</span></h1>
+<p class="lead">Мне интересно, как машину можно обучить на примерах. В ГУАП я изучаю прикладной ИИ и хочу попробовать себя в анализе данных.</p>
+<div class="hero-actions"><a class="button" href="#about">Обо мне <span aria-hidden="true">↓</span></a></div>
+</div></section>
+<div class="wrap sections">
+<section id="about" aria-labelledby="about-title">
+<div class="section-title"><h2 id="about-title">Обо мне</h2></div>
+<div class="grid">
+<article class="card study">
+<span class="tag">Учёба</span>
+<h3>Почему я выбрал прикладной ИИ</h3>
+<p>Интерес к нейросетям привёл меня на эту программу. Больше всего меня зацепила сама идея, что машина может учиться на примерах и находить закономерности.</p>
+<p>Я вижу эту программу как способ научиться работать с данными, обучать модели и проверять, насколько хорошо они справляются с реальными задачами.</p>
+</article>
+<article class="card profile">
+<span class="tag">ГУАП</span>
+<h3>Алиферов Вадим Андреевич</h3>
+<dl><div><dt>Группа</dt><dd>4614</dd></div><div><dt>Направление</dt><dd>09.03.03 Прикладная информатика</dd></div><div><dt>Образовательная программа</dt><dd>Прикладной искусственный интеллект и наука о данных</dd></div></dl>
+</article>
+</div>
+</section>
+<section class="band" id="practice" aria-labelledby="practice-title">
+<div class="section-title"><h2 id="practice-title">Что я уже пробовал</h2></div>
+<div class="grid">
+<article class="card skills"><span class="tag">Python</span><h3>Основы программирования</h3><p>Знакомился с Python на Stepik. Хочу применить его в небольшой задаче с реальными данными.</p></article>
+<article class="card future"><span class="tag">Веб</span><h3>От страницы до публикации</h3><p>На учебных работах попробовал HTML и CSS, работу с репозиторием на GitHub и автоматическую публикацию через GitHub Actions.</p></article>
+<article class="project"><div><strong>Кино на вечер</strong><p>Учебный сайт с подборками фильмов, опубликованный на GitHub Pages.</p></div><a class="text-link" href="https://egrergerg.github.io/kino-na-vecher/">Открыть сайт <span aria-hidden="true">↗</span></a></article>
+</div>
+</section>
+<section class="band" id="plans" aria-labelledby="plans-title">
+<div class="section-title"><h2 id="plans-title">Куда хочу двигаться</h2></div>
+<div class="grid">
+<article class="card study"><span class="tag">Data Science</span><h3>Попробовать себя в анализе данных</h3><p>Хочу взять открытый набор данных, привести его в порядок и посмотреть, какие закономерности можно найти. Затем хочу обучить простую модель и проверить, как она работает на новых примерах.</p></article>
+<article class="card profile"><span class="tag">Профильные мероприятия</span><h3>Хочу начать с практики</h3><p>Я только начинаю свой путь в IT. В дальнейшем хочу попробовать профильные мастер-классы или учебные командные проекты.</p></article>
+</div>
+</section></div></main>
+<footer><div class="wrap footer"><span>Вадим Алиферов · ГУАП · группа 4614</span><a class="text-link" href="#top">Наверх ↑</a></div></footer>
+<script>
+(() => {
+  const canvas = document.querySelector('#aurora');
+  const hero = canvas.parentElement;
+  const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
+  if (!gl) return;
+  const program = gl.createProgram();
+  const sources = [
+    [gl.VERTEX_SHADER, 'attribute vec2 point; void main(){gl_Position=vec4(point,0.,1.);}'],
+    [gl.FRAGMENT_SHADER, `
+      precision mediump float;
+      uniform vec2 size;
+      uniform float time;
+      void main(){
+        vec2 uv=gl_FragCoord.xy/size;
+        vec2 p=uv-vec2(.73,.48);
+        p.x*=size.x/size.y;
+        float t=time*.36;
+        float bend=.16*sin(p.x*3.+t)+.09*cos(p.x*7.-t*.7);
+        float a=exp(-abs(p.y-bend-.1)*8.);
+        float b=exp(-abs(p.y-bend+.09)*12.);
+        float c=exp(-abs(p.y+.21*cos(p.x*4.-t)+.11)*19.);
+        float glow=exp(-dot(p,p)*1.02);
+        vec3 color=vec3(.041,.062,.105)+glow*(a*vec3(.11,.25,.55)+b*vec3(.20,.17,.48)+c*vec3(.09,.25,.37));
+        color+=.014*sin(gl_FragCoord.y*.85);
+        gl_FragColor=vec4(color,1.);
+      }
+    `]
+  ];
+  for (const [type, source] of sources) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return;
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  gl.useProgram(program);
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const point = gl.getAttribLocation(program, 'point');
+  gl.enableVertexAttribArray(point);
+  gl.vertexAttribPointer(point, 2, gl.FLOAT, false, 0, 0);
+  const size = gl.getUniformLocation(program, 'size');
+  const time = gl.getUniformLocation(program, 'time');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = preference.matches;
+  let visible = true;
+  let request = 0;
+  let elapsed = 0;
+  let last = 0;
+  const draw = () => {
+    gl.uniform1f(time, elapsed);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const frame = now => {
+    if (last) elapsed += Math.min(now - last, 50) / 1000;
+    last = now;
+    draw();
+    request = requestAnimationFrame(frame);
+  };
+  const sync = () => {
+    cancelAnimationFrame(request);
+    last = 0;
+    if (!paused && visible && !document.hidden) request = requestAnimationFrame(frame);
+  };
+  const resize = () => {
+    const scale = Math.min(devicePixelRatio || 1, 1, 1100 / hero.clientWidth);
+    canvas.width = Math.max(1, Math.round(hero.clientWidth * scale));
+    canvas.height = Math.max(1, Math.round(hero.clientHeight * scale));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(size, canvas.width, canvas.height);
+    draw();
+  };
+  preference.addEventListener('change', () => { paused = preference.matches; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  new ResizeObserver(resize).observe(hero);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(hero);
+  canvas.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    cancelAnimationFrame(request);
+    canvas.hidden = true;
+  });
+  resize();
+  sync();
+})();
+</script>
+</body>
+</html>
+
+
